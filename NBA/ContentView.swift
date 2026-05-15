@@ -1,21 +1,22 @@
-//
-//  ContentView.swift
-//  NBA
-//
-//  Created by 劉家齊 on 2026/5/5.
-//
-
 import SwiftUI
 
 struct ContentView: View {
+    @State private var featuredTeamNames: [String] = []
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            Tab("球隊", systemImage: "basketball") {
+                TeamListView(featuredTeamNames: $featuredTeamNames)
+            }
+
+            Tab("精選", systemImage: "star") {
+                FeaturedTeamsView(featuredTeamNames: $featuredTeamNames)
+            }
+
+            Tab("官方網站", systemImage: "globe") {
+                WebsiteView()
+            }
         }
-        .padding()
     }
 }
 
